@@ -13,8 +13,17 @@ case "help":
 
  return helpArr.join("\n");
 break;
-    case "ls":
-    return "NAMN            VERSION      STATUS\nvaultwarden     demo         online\nadguard-home    demo         online\ncaddy           demo         online\nportainer       demo         online\n\n<span class='hint'>→ demo-data, skriv 'help' för fler kommandon</span>";
+   case "ls":
+    fetch('./status.json')
+      .then(res => res.json())
+      .then(data => {
+        let output = "NAMN            STATUS\n";
+        data.services.forEach(s => {
+          output += `${s.name.padEnd(16)}${s.status}\n`;
+        });
+        printLine(output);
+      });
+    return null;
     break;
 
     case "uptime":
@@ -85,11 +94,12 @@ input.addEventListener("keydown", function (event) {
 
     printCommandLine(typed);
 
-    if (reply === "Ogiltigt kommando") {
-      alert("wrong input");
-    } else {
-      printLine(reply);
-    }
+   if (reply === null) return;
+if (reply === "Ogiltigt kommando") {
+  alert("wrong input");
+} else {
+  printLine(reply);
+}
 
     input.value = "";
   }
