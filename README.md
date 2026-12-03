@@ -10,6 +10,13 @@ My personal CV/portfolio website — presents my background, experience, technic
 
 Hosted via GitHub Pages: https://toblilj.github.io/resume-webpage/
 
+## Current work in progress
+
+- Rewriting CSS 
+- Sorting scaling for diffrent devices
+- Uppdating Html texts and Information
+- Migrating to self host webpage
+
 ## Current status
 
 The site is feature-complete for launch and contains:
@@ -45,6 +52,7 @@ I'm building this project as both a personal portfolio and a way to practice fro
 - [ ] Connect terminal `ls`/`uptime` to a real read-only status API on my home server
 - [ ] Add projects section
 - [ ] React rewrite
+- [ ] Migrate webpage from github pages to be self hosted trough own domain
 
 ## Status
 
