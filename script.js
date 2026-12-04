@@ -26,9 +26,20 @@ break;
     return null;
     break;
 
-    case "uptime":
-    return "TJÄNST          UPTIME\nvaultwarden     12d 4h\nadguard-home    12d 4h\ncaddy           31d 9h\nportainer       12d 4h\n\n<span class='hint'>→ demo-data, skriv 'help' för fler kommandon</span>";
+  case "uptime":
+    fetch('./status.json')
+      .then(res => res.json())
+      .then(data => {
+        let output = "TJÄNST          UPTIME\n";
+        data.services.forEach(s => {
+          output += `${s.name.padEnd(16)}${s.uptime}\n`;
+        });
+        printLine(output);
+      });
+    return null;
     break;
+
+    
     case "contact":
     return "Email: <a href='mailto:tobias@alctim.xyz'>tobias@alctim.xyz</a>";
     break;
