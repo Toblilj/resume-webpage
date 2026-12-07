@@ -61,8 +61,7 @@ break;
 const input=document.getElementById("terminalInput");
 const output=document.getElementById("terminalOutput");
 
-//Lägger till en ny rad i terminalens historik och scrollar ner till den.
-//html: förtroendd text/HTML (kommer bara från infome, aldrig direkt från användaren).
+
 function printLine(html) {
   const line = document.createElement("div");
   line.innerHTML = html;
@@ -70,8 +69,6 @@ function printLine(html) {
   output.scrollTop = output.scrollHeight;
 }
 
-//Skriver ut prompten + det du faktiskt skrev in, som ren text (aldrig som HTML)
-//eftersom det kommer direkt från användaren.
 function printCommandLine(command) {
   const line = document.createElement("div");
 
@@ -89,7 +86,7 @@ function printCommandLine(command) {
   output.scrollTop = output.scrollHeight;
 }
 
-//Reply-callback function-this checks user input and if valid replies with infome func.
+
 input.addEventListener("keydown", function (event) {
   if (event.key == "Enter") {
     const typed = input.value;
